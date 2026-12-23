@@ -275,6 +275,8 @@ def main():
     if len(assets) > 20_000 or any(file.stat().st_size > 25 * 1024 * 1024 for file in assets):
         raise ValueError("The release exceeds the Cloudflare Pages Free size limits.")
     apply_school_guidance(output, host)
+    from local_note import publish_local
+    publish_local(output, host)
     print(f"Verified {urls:,} sitemap URLs and {len(assets):,} release files.")
 
 
